@@ -1,0 +1,62 @@
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Roboto", Arial, sans-serif;
+  --font-mono: "Roboto", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Roboto", Arial, sans-serif;
+}
+
+.booking-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(150 150 150 / 36%) transparent;
+}
+
+.booking-scrollbar::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.booking-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.booking-scrollbar::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(150 150 150 / 36%);
+}
+
+.booking-scrollbar::-webkit-scrollbar-button {
+  display: none;
+}
+
+.booking-preview-scrollbar {
+  scrollbar-width: none;
+}
+
+.booking-preview-scrollbar::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
