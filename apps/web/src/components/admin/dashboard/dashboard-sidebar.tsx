@@ -9,6 +9,8 @@ import {
   FiHelpCircle,
   FiLayout,
   FiLogOut,
+  FiTag,
+  FiSettings,
   FiUsers,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
@@ -16,7 +18,7 @@ import { LogoutModal } from "./logout-modal";
 import { HelpSupportModal } from "./help-support-modal";
 import { NotificationsModal } from "./notifications-modal";
 
-type DashboardSection = "agenda" | "clientes" | "servicos" | "pagina-reservas";
+type DashboardSection = "agenda" | "clientes" | "servicos" | "pagina-reservas" | "definicoes" | "promocoes" | "profissionais";
 type NavigationItem = {
   label: string;
   href?: string;
@@ -33,13 +35,16 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
     { label: "Agenda", href: "/dashboard", icon: FiCalendar, active: section === "agenda" },
     { label: "Clientes", href: "/dashboard/clientes", icon: FiUsers, active: section === "clientes" },
     { label: "Serviços", href: "/dashboard/servicos", icon: FiGrid, active: section === "servicos" },
+    { label: "Promoções", href: "/dashboard/promocoes", icon: FiTag, active: section === "promocoes" },
+    { label: "Profissionais", href: "/dashboard/profissionais", icon: FiUsers, active: section === "profissionais" },
     { label: "Página de reservas", href: "/dashboard/pagina-de-reservas", icon: FiLayout, active: section === "pagina-reservas" },
+    { label: "Definições", href: "/dashboard/definicoes", icon: FiSettings, active: section === "definicoes" },
   ];
 
   return (
     <>
-      <aside className="sticky top-0 flex h-dvh w-14 shrink-0 flex-col items-center border-r border-white/10 bg-black px-1.5 py-4 md:w-20 md:px-3 md:py-6 xl:w-[clamp(216px,14vw,280px)] xl:items-stretch xl:px-4 xl:py-6">
-        <div className="mb-6 flex w-full items-center justify-center gap-3 md:mb-8 xl:mb-10 xl:justify-start">
+      <aside className="sticky top-0 flex h-dvh w-14 shrink-0 flex-col items-center border-r border-white/10 bg-black px-1.5 py-3 md:w-20 md:px-3 md:py-5 xl:w-[clamp(216px,14vw,280px)] xl:items-stretch xl:px-4 xl:py-6">
+        <div className="mb-3 flex w-full items-center justify-center gap-2 md:mb-5 md:gap-3 xl:mb-6 xl:justify-start">
           <div className="grid size-9 shrink-0 place-items-center rounded-xl bg-white text-[10px] font-bold text-black md:size-12 md:text-xs">
             CN
           </div>
@@ -48,13 +53,13 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             <p className="text-xs text-neutral-400">Luanda, Angola</p>
           </div>
         </div>
-        <nav aria-label="Navegação do estabelecimento" className="w-full space-y-2">
+        <nav aria-label="Navegação do estabelecimento" className="w-full space-y-1 overflow-hidden xl:space-y-1.5">
           {navigation.map((item) => {
             const Icon = item.icon;
-            const className = `flex h-10 items-center justify-center gap-3 rounded-xl px-0 text-sm font-medium xl:justify-start xl:px-4 ${item.active ? "bg-white text-black" : "text-neutral-300"}`;
+            const className = `flex h-9 items-center justify-center gap-2 rounded-xl px-0 text-sm font-medium xl:justify-start xl:gap-3 xl:px-4 ${item.active ? "bg-white text-black" : "text-neutral-300"}`;
             const content = (
               <>
-                <Icon aria-hidden="true" className="size-5 shrink-0" />
+                <Icon aria-hidden="true" className="size-4 shrink-0 xl:size-5" />
                 <span className="hidden xl:inline">{item.label}</span>
               </>
             );
@@ -82,15 +87,15 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             );
           })}
         </nav>
-        <div className="mt-auto w-full space-y-2 pt-4 sm:space-y-3 sm:pt-5">
+        <div className="mt-auto w-full space-y-1 pt-3 sm:space-y-1.5 sm:pt-4">
           <button
             type="button"
             onClick={() => setIsNotificationsModalOpen(true)}
             aria-label="Notificações"
             title="Notificações"
-            className="flex min-h-11 w-full touch-manipulation cursor-pointer items-center justify-center gap-3 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-12 xl:justify-start xl:px-3"
+            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3"
           >
-            <FiBell aria-hidden="true" className="size-6 shrink-0" />
+            <FiBell aria-hidden="true" className="size-5 shrink-0" />
             <span className="hidden xl:inline">Notificações</span>
           </button>
           <button
@@ -98,9 +103,9 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             onClick={() => setIsHelpSupportModalOpen(true)}
             aria-label="Ajuda e suporte"
             title="Ajuda e suporte"
-            className="flex min-h-11 w-full touch-manipulation cursor-pointer items-center justify-center gap-3 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-12 xl:justify-start xl:px-3"
+            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3"
           >
-            <FiHelpCircle aria-hidden="true" className="size-6 shrink-0" />
+            <FiHelpCircle aria-hidden="true" className="size-5 shrink-0" />
             <span className="hidden xl:inline">Ajuda e suporte</span>
           </button>
           <button
@@ -108,9 +113,9 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             onClick={() => setIsLogoutModalOpen(true)}
             aria-label="Sair da conta"
             title="Sair da conta"
-            className="flex min-h-11 w-full touch-manipulation cursor-pointer items-center justify-center gap-3 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-12 xl:justify-start xl:px-3"
+            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3"
           >
-            <FiLogOut aria-hidden="true" className="size-6 shrink-0" />
+            <FiLogOut aria-hidden="true" className="size-5 shrink-0" />
             <span className="hidden xl:inline">Sair da conta</span>
           </button>
           <div className="hidden border-t border-white/10 px-3 pt-5 text-lg font-bold tracking-[0.18em] text-white xl:block">

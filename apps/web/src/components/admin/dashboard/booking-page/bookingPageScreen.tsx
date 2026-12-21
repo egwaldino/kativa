@@ -3,6 +3,7 @@
 import {
   FiCamera,
   FiChevronDown,
+  FiExternalLink,
   FiInstagram,
   FiTrash2,
   FiUpload,
@@ -59,7 +60,7 @@ function PhonePreview() {
   return (
     <section
       aria-label="Pré-visualização da página pública"
-      className="relative mx-auto flex h-full min-h-0 w-full max-w-85 flex-col items-center px-1.5 xl:max-w-87.5">
+      className="relative mx-auto flex h-[82dvh] min-h-[560px] max-h-[760px] w-full max-w-85 flex-col items-center px-1.5 xl:h-full xl:min-h-0 xl:max-h-full xl:max-w-87.5">
       <p className="mb-3 shrink-0 text-center text-xs text-neutral-500">
         Pré-visualização da página pública
       </p>
@@ -77,11 +78,16 @@ function PhonePreview() {
               <span className="h-2.5 w-4 rounded-[3px] border border-white/80 p-px"><span className="block h-full w-[78%] rounded-[1px] bg-white" /></span>
             </span>
           </div>
-          <div className="flex h-7 shrink-0 items-center px-3 text-[9px] text-neutral-500">
-            <div className="flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-neutral-100 px-2">
-              <span className="size-1.5 rounded-full bg-emerald-500" />
-              <span className="truncate">castellino.kativa.ao</span>
-            </div>
+          <div className="flex h-8 shrink-0 items-center px-3">
+            <a
+              href="/castellino"
+              target="_blank"
+              rel="noreferrer"
+              className="flex h-6 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-neutral-100 px-3 text-[9px] font-medium text-neutral-800 transition-colors hover:bg-white"
+            >
+              Ver página de reservas
+              <FiExternalLink aria-hidden="true" className="size-3 shrink-0" />
+            </a>
           </div>
           <div className="@container min-h-0 flex-1 overflow-hidden bg-black">
             <BookingFlow tenant="castellino" embedded />
@@ -98,9 +104,9 @@ export function BookingPageScreen({
   onWorkDayTimeChange,
 }: BookingPageScreenProps) {
   return (
-    <div className="flex h-dvh min-h-0 overflow-hidden bg-black text-white">
+    <div className="flex h-dvh min-h-0 overflow-x-hidden overflow-y-auto bg-black text-white xl:overflow-hidden">
       <DashboardSidebar section="pagina-reservas" />
-      <main className="flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-3 py-4 sm:px-6 sm:py-5 lg:px-7 lg:py-7">
+      <main className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-visible px-3 py-4 sm:px-6 sm:py-5 lg:px-7 lg:py-7 xl:h-dvh xl:min-h-0 xl:overflow-hidden">
         <header className="mb-5 flex shrink-0 items-start justify-between gap-4 sm:mb-6">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -117,8 +123,8 @@ export function BookingPageScreen({
           </button>
         </header>
 
-        <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-4 overflow-hidden xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] xl:grid-rows-1 xl:gap-10">
-          <div className="booking-scrollbar min-h-0 min-w-0 space-y-8 overflow-y-auto overscroll-contain pb-4 pr-1">
+        <div className="grid min-w-0 flex-1 grid-cols-1 gap-4 overflow-visible xl:min-h-0 xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] xl:grid-rows-1 xl:gap-10 xl:overflow-hidden">
+          <div className="booking-scrollbar min-w-0 space-y-8 overflow-visible pb-4 pr-1 xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain">
             <section
               aria-labelledby="booking-page-details-heading"
               className="space-y-4">
