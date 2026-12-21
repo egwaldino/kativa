@@ -104,7 +104,7 @@ export function SettingsScreen() {
             title="Perfil do estabelecimento"
             description="Informações apresentadas aos teus clientes na página de reservas."
           >
-            <div className="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-white/10 bg-[#090909] p-3">
+            <div className="mb-4 grid min-w-0 grid-cols-[48px_minmax(0,1fr)] items-center gap-3 rounded-xl border border-white/10 bg-[#090909] p-3 md:flex md:flex-wrap">
               <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-white/[0.06] text-neutral-400">
                 <FiCamera aria-hidden="true" className="size-5" />
               </span>
@@ -112,7 +112,7 @@ export function SettingsScreen() {
                 <p className="text-sm font-medium text-neutral-200">Logótipo do estabelecimento</p>
                 <p className="mt-0.5 text-xs leading-5 text-neutral-500">PNG, JPG ou SVG · recomendado 200 × 200 px</p>
               </div>
-              <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-white/15 px-3 text-xs font-medium text-neutral-200 transition hover:bg-white/10">
+              <label className="col-span-2 inline-flex h-9 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-white/15 px-3 text-xs font-medium text-neutral-200 transition hover:bg-white/10 md:ml-auto md:w-auto">
                 <FiUpload aria-hidden="true" className="size-3.5" />
                 Carregar logótipo
                 <input type="file" accept="image/png,image/jpeg,image/svg+xml" className="sr-only" />

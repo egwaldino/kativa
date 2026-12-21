@@ -9,9 +9,10 @@ import {
   FiHelpCircle,
   FiLayout,
   FiLogOut,
-  FiTag,
+  FiGift,
   FiSettings,
   FiUsers,
+  FiSmile,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
 import { LogoutModal } from "./logout-modal";
@@ -33,9 +34,9 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
 
   const navigation: NavigationItem[] = [
     { label: "Agenda", href: "/dashboard", icon: FiCalendar, active: section === "agenda" },
-    { label: "Clientes", href: "/dashboard/clientes", icon: FiUsers, active: section === "clientes" },
+    { label: "Clientes", href: "/dashboard/clientes", icon: FiSmile, active: section === "clientes" },
     { label: "Serviços", href: "/dashboard/servicos", icon: FiGrid, active: section === "servicos" },
-    { label: "Promoções", href: "/dashboard/promocoes", icon: FiTag, active: section === "promocoes" },
+    { label: "Promoções", href: "/dashboard/promocoes", icon: FiGift, active: section === "promocoes" },
     { label: "Profissionais", href: "/dashboard/profissionais", icon: FiUsers, active: section === "profissionais" },
     { label: "Página de reservas", href: "/dashboard/pagina-de-reservas", icon: FiLayout, active: section === "pagina-reservas" },
     { label: "Definições", href: "/dashboard/definicoes", icon: FiSettings, active: section === "definicoes" },
@@ -59,7 +60,7 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             const className = `flex h-9 items-center justify-center gap-2 rounded-xl px-0 text-sm font-medium xl:justify-start xl:gap-3 xl:px-4 ${item.active ? "bg-white text-black" : "text-neutral-300"}`;
             const content = (
               <>
-                <Icon aria-hidden="true" className="size-4 shrink-0 xl:size-5" />
+                <Icon aria-hidden="true" className="size-[18px] shrink-0 xl:size-5" />
                 <span className="hidden xl:inline">{item.label}</span>
               </>
             );
