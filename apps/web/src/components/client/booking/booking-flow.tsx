@@ -39,16 +39,21 @@ export function BookingFlow({ tenant, embedded = false }: { tenant: string; embe
   const homeSearch = useClientHomeSearch(clientBookingServices);
 
   useEffect(() => {
-    const currentTime = new Date();
-    const todayHasSlots = slots.some((slot) => {
-      const [hour, minute] = slot.split(":").map(Number);
-      return hour * 60 + minute > currentTime.getHours() * 60 + currentTime.getMinutes();
-    });
+    const timer = window.setTimeout(() => {
+      const currentTime = new Date();
+      const todayHasSlots = slots.some((slot) => {
+        const [hour, minute] = slot.split(":").map(Number);
+        return hour * 60 + minute > currentTime.getHours() * 60 + currentTime.getMinutes();
+      });
 
-    setNow(currentTime);
-    setMonth(new Date(currentTime.getFullYear(), currentTime.getMonth(), 1));
-    setDay(todayHasSlots ? currentTime.getDate() : 0);
+      setNow(currentTime);
+      setMonth(new Date(currentTime.getFullYear(), currentTime.getMonth(), 1));
+      setDay(todayHasSlots ? currentTime.getDate() : 0);
+    }, 0);
+
+    return () => window.clearTimeout(timer);
   }, []);
+
 
   const goToBooking = (selected: ClientBookingService) => {
     setService(selected);

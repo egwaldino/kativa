@@ -99,6 +99,7 @@ export function AgendaScreen({
         </section>
       </main>
       <ReservationModal
+        key={selectedReservation?.date.toISOString() ?? "closed"}
         reservation={selectedReservation}
         onClose={() => onSelectReservation(null)}
       />

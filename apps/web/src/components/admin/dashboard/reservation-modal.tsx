@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 import {
   FiArrowLeft,
@@ -38,11 +38,6 @@ type ReservationModalProps = {
 export function ReservationModal({ reservation, onClose }: ReservationModalProps) {
   const [selectedAppointment, setSelectedAppointment] = useState<DemoAppointment | null>(null);
   const [statuses, setStatuses] = useState<Record<string, ReservationStatus>>({});
-  const reservationKey = reservation?.date.toISOString() ?? null;
-
-  useEffect(() => {
-    setSelectedAppointment(null);
-  }, [reservationKey]);
 
   if (!reservation || typeof document === "undefined") return null;
 
