@@ -35,11 +35,6 @@ export function PromotionsScreen({
           </div>
         </header>
 
-        <div className="mb-4">
-          <h2 className="text-base font-semibold">Biblioteca de campanhas</h2>
-          <p className="mt-1 text-xs text-neutral-500">Pré-criadas pela TUKWENDA, prontas a ativar.</p>
-        </div>
-
         <div role="group" aria-label="Filtrar promoções por categoria" className="mb-4 flex flex-wrap gap-2">
           {categories.map((category) => {
             const selected = category === selectedCategory;

@@ -4,7 +4,7 @@ export const demoPromotions: Promotion[] = [
   {
     id: "boas-vindas",
     category: "Primeira visita",
-    title: "Boas-vindas TUKWENDA",
+    title: "Boas-vindas",
     description: "Uma oferta simples para incentivar clientes novos a marcar o primeiro serviço.",
     offer: "10% de desconto",
     detail: "No primeiro serviço",
