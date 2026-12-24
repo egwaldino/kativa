@@ -3,6 +3,7 @@
 import { createPortal } from "react-dom";
 import { FiClock, FiEdit2, FiPlus, FiX } from "react-icons/fi";
 import { DashboardSidebar } from "../dashboardSidebar";
+import { formatKwanzas } from "@/lib/format-money";
 import type { Service, ServicesScreenProps } from "@/types/service";
 
 function ServiceEditorModal({
@@ -87,7 +88,7 @@ function ServiceEditorModal({
               Preço (AOA)
               <input
                 inputMode="numeric"
-                defaultValue={service?.price ?? ""}
+                defaultValue={service ? formatKwanzas(service.price) : ""}
                 placeholder="2.500"
                 className="h-11 w-full min-w-0 rounded-lg border border-white/10 bg-black px-3 text-base font-normal text-white outline-none placeholder:text-neutral-500 focus:border-white/40 sm:text-sm"
               />
@@ -191,7 +192,7 @@ export function ServicesScreen({
                       <FiClock aria-hidden="true" className="size-3.5" />
                       {service.duration} min
                     </span>
-                    <span className="font-semibold text-neutral-100">AOA {service.price}</span>
+                    <span className="font-semibold text-neutral-100">AOA {formatKwanzas(service.price)}</span>
                   </div>
 
                   <button

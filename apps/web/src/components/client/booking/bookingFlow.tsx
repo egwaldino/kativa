@@ -11,6 +11,7 @@ import {
   FiSmartphone,
 } from "react-icons/fi";
 import { clientBookingServices } from "@/lib/mock-data/client-booking";
+import { formatKwanzas } from "@/lib/format-money";
 import { useClientHomeSearch } from "@/hooks/use-client-home-search";
 import type { ClientBookingService } from "@/types/client-booking";
 import { ClientHome, ClientHomeNavbar } from "../home/clientHome";
@@ -356,7 +357,7 @@ function DateTimeScreen({
           <div className="flex items-center justify-between gap-3">
             <p className="text-sm font-bold text-[#7f74ff]">Pagas no local</p>
             <span className="shrink-0 text-sm font-bold">
-              AOA {service.price}
+              AOA {formatKwanzas(service.price)}
             </span>
           </div>
           <p className="mt-1 text-sm font-bold">
@@ -624,7 +625,7 @@ function SummaryCard({ service }: { service: ClientBookingService }) {
       <div className="min-w-0 flex-1">
         <div className="flex items-center justify-between gap-3">
           <p className="text-sm font-bold text-[#7f74ff]">Pagas no local</p>
-          <p className="shrink-0 text-sm font-bold">AOA {service.price}</p>
+          <p className="shrink-0 text-sm font-bold">AOA {formatKwanzas(service.price)}</p>
         </div>
         <p className="mt-1 text-sm font-bold">
           {service.name}{" "}
@@ -708,7 +709,7 @@ function ConfirmedScreen({
         <div className="mt-5 flex items-center justify-between gap-3">
           <p className="text-sm font-bold text-[#7f74ff]">Pagas no local</p>
           <span className="shrink-0 text-sm font-bold">
-            AOA {service.price}
+            AOA {formatKwanzas(service.price)}
           </span>
         </div>
       </div>

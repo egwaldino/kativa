@@ -1,6 +1,7 @@
 export type ClientBookingService = {
+  id: string;
   name: string;
-  price: string;
+  price: number;
   duration: number;
   image: string;
   galleryImages?: string[];

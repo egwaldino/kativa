@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
+import { formatKwanzas } from "@/lib/format-money";
 import {
   FiCheck,
   FiClock,
@@ -149,7 +150,7 @@ function ServiceCard({
         <div className="min-w-0">
           <h2 className="truncate text-sm font-semibold">{service.name}</h2>
           <p className="mt-1 text-xs">
-            <span className="font-semibold">AOA {service.price}</span>
+            <span className="font-semibold">AOA {formatKwanzas(service.price)}</span>
             <span className="ml-2 text-neutral-400">{service.duration}min</span>
           </p>
         </div>

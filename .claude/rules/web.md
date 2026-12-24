@@ -36,7 +36,9 @@ paths:
 ## Dados
 - Sem dados fictícios nos componentes: vão para `lib/mock-data/`.
 - Quando a API existir, os formulários validam com schemas Zod de `packages/shared`.
-- Datas e moeda formatadas com `Intl` em `pt-PT` (moeda AOA).
+- Preços são números inteiros de kwanzas; formatar só na apresentação com `formatKwanzas`
+  (`lib/format-money.ts`), que dá "2.500". Datas com `Intl` em `pt-PT`.
+- Regras de data e hora de serviços usam o fuso Africa/Luanda (`todayInLuanda`), nunca o do browser.
 
 ## Imagens e links
 - Navegação interna com `next/link`, nunca `<a>`.
