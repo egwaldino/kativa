@@ -5,28 +5,38 @@ import { PromotionsScreen } from "./promotionsScreen";
 
 export function PromotionsContainer() {
   const {
-    promotions,
+    items,
     categories,
     selectedCategory,
-    activeIds,
-    availableCount,
-    activeCount,
-    categoryCount,
+    isLoaded,
+    services,
+    editor,
     selectCategory,
-    togglePromotion,
+    openEditor,
+    closeEditor,
+    changeField,
+    submit,
+    listError,
+    deactivatePromotion,
+    reactivatePromotion,
   } = usePromotions();
 
   return (
     <PromotionsScreen
-      promotions={promotions}
+      items={items}
       categories={categories}
       selectedCategory={selectedCategory}
-      activeIds={activeIds}
-      availableCount={availableCount}
-      activeCount={activeCount}
-      categoryCount={categoryCount}
+      isLoaded={isLoaded}
+      services={services}
+      editor={editor}
+      listError={listError}
       onSelectCategory={selectCategory}
-      onTogglePromotion={togglePromotion}
+      onOpenEditor={openEditor}
+      onCloseEditor={closeEditor}
+      onChangeField={changeField}
+      onSubmit={submit}
+      onDeactivate={deactivatePromotion}
+      onReactivate={reactivatePromotion}
     />
   );
 }

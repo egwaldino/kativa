@@ -1,8 +1,9 @@
 export type Service = {
+  id: string;
   name: string;
   description: string;
   duration: number;
-  price: string;
+  price: number;
   image: string;
   imageDescription: string;
 };

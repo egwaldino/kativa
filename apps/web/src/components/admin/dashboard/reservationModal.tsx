@@ -12,6 +12,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import type { SelectedReservation } from "@/types/agenda";
+import { formatKwanzas } from "@/lib/format-money";
 
 type ReservationStatus = "Confirmada" | "Concluída" | "Cancelada";
 type DemoAppointment = {
@@ -21,13 +22,13 @@ type DemoAppointment = {
   service: string;
   time: string;
   duration: number;
-  price: string;
+  price: number;
 };
 
 const demoAppointments: Omit<DemoAppointment, "id">[] = [
-  { name: "Ana Miguel", phone: "+244 923 640 215", service: "Unhas de gel", time: "09:00", duration: 30, price: "2.500" },
-  { name: "Carla Fernandes", phone: "+244 933 120 456", service: "Gelinho", time: "11:30", duration: 25, price: "3.000" },
-  { name: "Lúcia Mateus", phone: "+244 924 870 315", service: "Unhas de Natal", time: "14:00", duration: 35, price: "5.000" },
+  { name: "Ana Miguel", phone: "+244 923 640 215", service: "Unhas de gel", time: "09:00", duration: 30, price: 2500 },
+  { name: "Carla Fernandes", phone: "+244 933 120 456", service: "Gelinho", time: "11:30", duration: 25, price: 3000 },
+  { name: "Lúcia Mateus", phone: "+244 924 870 315", service: "Unhas de Natal", time: "14:00", duration: 35, price: 5000 },
 ];
 
 type ReservationModalProps = {
@@ -121,7 +122,7 @@ export function ReservationModal({ reservation, onClose }: ReservationModalProps
                 <p className="flex items-center gap-2.5 text-neutral-300"><FiClock aria-hidden="true" className="size-4 text-neutral-400" />{selectedAppointment.time} · {selectedAppointment.duration} min</p>
                 <div className="flex items-center justify-between border-t border-white/10 pt-3 font-medium">
                   <span className="text-neutral-400">Pagamento no estabelecimento</span>
-                  <span>AOA {selectedAppointment.price}</span>
+                  <span>AOA {formatKwanzas(selectedAppointment.price)}</span>
                 </div>
               </div>
             </div>
