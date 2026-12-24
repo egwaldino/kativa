@@ -28,8 +28,9 @@ Em `apps/web/src/`:
    (ou, em tela de leitura, importa o mock).
 5. `components/<área>/dashboard/<nome>-page/<nome>Container.tsx`: só se houver hook.
    Chama o hook e passa as props ao Screen. `"use client"`.
-6. `app/<grupo>/.../<rota>/page.tsx`: fina. Só `metadata` (título "<Nome> | TUKWENDA",
-   descrição em português) e o componente. Sem lógica.
+6. `app/<grupo>/.../<rota>/page.tsx`: fina. Só `metadata` e o componente. Sem lógica.
+   Título: área admin "<Nome> - Tukwenda"; área super-admin "<Nome> | TUKWENDA".
+   Descrição em português.
 
 Referência de estrutura: `components/admin/dashboard/services-page/` + `use-services.ts`.
 
