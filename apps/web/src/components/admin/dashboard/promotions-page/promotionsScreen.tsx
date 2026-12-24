@@ -10,7 +10,6 @@ export function PromotionsScreen({
   selectedCategory,
   isLoaded,
   services,
-  summary,
   editor,
   listError,
   onSelectCategory,
@@ -34,28 +33,9 @@ export function PromotionsScreen({
               sentido para o teu estabelecimento.
             </p>
           </div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-3 py-2 text-xs text-neutral-400">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-[#B6FF00]" />
-            Biblioteca da plataforma
-          </span>
         </header>
 
-        <section aria-label="Resumo das promoções" className="grid gap-3 sm:grid-cols-3">
-          <article className="rounded-2xl border border-white/10 bg-[#111111] p-4">
-            <p className="text-xs text-neutral-500">Disponíveis para ativar</p>
-            <p className="mt-2 text-2xl font-semibold">{String(summary.available).padStart(2, "0")}</p>
-          </article>
-          <article className="rounded-2xl border border-white/10 bg-[#111111] p-4">
-            <p className="text-xs text-neutral-500">Ativas no teu estabelecimento</p>
-            <p className="mt-2 text-2xl font-semibold text-[#B6FF00]">{String(summary.active).padStart(2, "0")}</p>
-          </article>
-          <article className="rounded-2xl border border-white/10 bg-[#111111] p-4">
-            <p className="text-xs text-neutral-500">Em breve</p>
-            <p className="mt-2 text-2xl font-semibold">{String(summary.comingSoon).padStart(2, "0")}</p>
-          </article>
-        </section>
-
-        <div className="mb-4 mt-7">
+        <div className="mb-4">
           <h2 className="text-base font-semibold">Biblioteca de campanhas</h2>
           <p className="mt-1 text-xs text-neutral-500">Pré-criadas pela TUKWENDA, prontas a ativar.</p>
         </div>

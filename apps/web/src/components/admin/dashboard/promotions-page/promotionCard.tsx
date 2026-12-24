@@ -24,8 +24,7 @@ const icons: Record<PromotionIcon, IconType> = {
   users: FiUsers,
 };
 
-const statusBadges: Record<Exclude<PromotionItemStatus, "inativa" | "ativa">, { label: string; className: string }> = {
-  pausada: { label: "Desativada", className: "bg-amber-500/15 text-amber-300" },
+const statusBadges: Record<Exclude<PromotionItemStatus, "inativa" | "ativa" | "pausada">, { label: string; className: string }> = {
   terminada: { label: "Terminada", className: "bg-white/[0.08] text-neutral-400" },
   "em-breve": { label: "Em breve", className: "border border-dashed border-white/20 text-neutral-400" },
 };
@@ -44,8 +43,8 @@ export function PromotionCard({
   const { template, published, status } = item;
   const Icon = icons[template.icon];
   const isLive = status === "ativa";
-  // A promoção ativa não leva etiqueta: o cartão aceso (borda e ícone em lima) já a distingue.
-  const badge = status === "inativa" || status === "ativa" ? null : statusBadges[status];
+  // Ativa e desativada não levam etiqueta: o cartão aceso (borda e ícone em lima) ou apagado já as distingue.
+  const badge = status === "inativa" || status === "ativa" || status === "pausada" ? null : statusBadges[status];
 
   return (
     <article

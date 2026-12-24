@@ -107,12 +107,6 @@ export type PromotionEditorState = {
   formError: string | null;
 };
 
-export type PromotionsSummary = {
-  available: number;
-  active: number;
-  comingSoon: number;
-};
-
 export type PromotionChangeField = <K extends PromotionFormField>(field: K, value: PromotionFormValues[K]) => void;
 
 export type PromotionsScreenProps = {
@@ -121,7 +115,6 @@ export type PromotionsScreenProps = {
   selectedCategory: PromotionCategoryFilter;
   isLoaded: boolean;
   services: PromotionServiceOption[];
-  summary: PromotionsSummary;
   editor: PromotionEditorState | null;
   listError: string | null; // falha ao pausar, retomar ou desativar
   onSelectCategory: (category: PromotionCategoryFilter) => void;

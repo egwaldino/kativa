@@ -10,7 +10,6 @@ export function PromotionsContainer() {
     selectedCategory,
     isLoaded,
     services,
-    summary,
     editor,
     selectCategory,
     openEditor,
@@ -29,7 +28,6 @@ export function PromotionsContainer() {
       selectedCategory={selectedCategory}
       isLoaded={isLoaded}
       services={services}
-      summary={summary}
       editor={editor}
       listError={listError}
       onSelectCategory={selectCategory}

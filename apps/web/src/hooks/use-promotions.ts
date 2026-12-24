@@ -47,12 +47,6 @@ export function usePromotions() {
     (item) => selectedCategory === "Todas" || item.template.category === selectedCategory,
   );
 
-  const summary = {
-    available: allItems.filter((item) => item.status !== "em-breve").length,
-    active: allItems.filter((item) => item.status === "ativa").length,
-    comingSoon: allItems.filter((item) => item.status === "em-breve").length,
-  };
-
   function openEditor(templateId: string) {
     const template = demoPromotions.find((promotion) => promotion.id === templateId);
     if (!template?.kind) return;
@@ -123,7 +117,6 @@ export function usePromotions() {
     selectedCategory,
     isLoaded,
     services,
-    summary,
     editor,
     listError,
     selectCategory: setSelectedCategory,
