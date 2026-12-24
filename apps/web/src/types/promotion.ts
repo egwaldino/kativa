@@ -64,6 +64,12 @@ export type PriceResult = {
   promotion: { id: string; title: string; discountPercent: number } | null;
 };
 
+// Oferta mostrada ao cliente num serviço, antes de escolher data e hora.
+export type ClientServiceOffer = {
+  price: PriceResult; // desconto que já vale sem condições de dia, hora ou cliente
+  notes: string[]; // outras promoções que dependem de condições, ex.: "20% · Ter a qui, das 09:00 às 12:00"
+};
+
 // ---- Formulário e lista do dashboard ----
 
 export type PromotionFormValues = {
