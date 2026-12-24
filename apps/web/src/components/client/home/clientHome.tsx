@@ -1,7 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import Image from "next/image";
-import { formatKwanzas } from "@/lib/format-money";
 import {
   FiCheck,
   FiClock,
@@ -12,12 +11,14 @@ import {
   FiPhone,
   FiSearch,
 } from "react-icons/fi";
+import { PriceWithDiscount } from "../promotions/priceWithDiscount";
+import { PromotionsBanner } from "../promotions/promotionsBanner";
 import type {
   ClientHomeNavbarProps,
   ClientHomeProps,
 } from "@/types/client-booking";
 
-export function ClientHome({ services, onBook }: ClientHomeProps) {
+export function ClientHome({ services, promotions, offerFor, onBook }: ClientHomeProps) {
   return (
     <div className="bg-black pb-[100px] text-white">
       <section className="px-4.5 pb-5 pt-4">
@@ -61,13 +62,15 @@ export function ClientHome({ services, onBook }: ClientHomeProps) {
         </div>
       </section>
 
+      <PromotionsBanner promotions={promotions} />
+
       {services.length === 0 && (
         <p className="px-4.5 py-10 text-center text-sm text-neutral-400">
           Nenhum serviço encontrado.
         </p>
       )}
       {services.map((service) => (
-        <ServiceCard key={service.name} service={service} onBook={onBook} />
+        <ServiceCard key={service.name} service={service} offerFor={offerFor} onBook={onBook} />
       ))}
     </div>
   );
@@ -75,11 +78,14 @@ export function ClientHome({ services, onBook }: ClientHomeProps) {
 
 function ServiceCard({
   service,
+  offerFor,
   onBook,
 }: {
   service: ClientHomeProps["services"][number];
+  offerFor: ClientHomeProps["offerFor"];
   onBook: ClientHomeProps["onBook"];
 }) {
+  const offer = offerFor(service);
   const images = service.galleryImages ?? [service.image];
   const [activeImage, setActiveImage] = useState(0);
   const pointerStartX = useRef<number | null>(null);
@@ -150,9 +156,18 @@ function ServiceCard({
         <div className="min-w-0">
           <h2 className="truncate text-sm font-semibold">{service.name}</h2>
           <p className="mt-1 text-xs">
-            <span className="font-semibold">AOA {formatKwanzas(service.price)}</span>
+            <PriceWithDiscount
+              original={offer.price.originalPrice}
+              total={offer.price.total}
+              className="font-semibold"
+            />
             <span className="ml-2 text-neutral-400">{service.duration}min</span>
           </p>
+          {offer.notes.map((note) => (
+            <p key={note} className="mt-1 text-[11px] text-[#9b91ff]">
+              {note}
+            </p>
+          ))}
         </div>
         <button
           type="button"
