@@ -10,6 +10,7 @@ export const demoPromotions: Promotion[] = [
     detail: "No primeiro serviço",
     icon: "heart",
     popular: true,
+    kind: "primeira-visita",
   },
   {
     id: "aniversariante",
@@ -20,6 +21,7 @@ export const demoPromotions: Promotion[] = [
     detail: "Válido no mês de aniversário",
     icon: "gift",
     popular: false,
+    kind: null,
   },
   {
     id: "semana-especial",
@@ -30,6 +32,7 @@ export const demoPromotions: Promotion[] = [
     detail: "Datas definidas pelo estabelecimento",
     icon: "calendar",
     popular: false,
+    kind: "oferta-por-periodo",
   },
   {
     id: "especial-de-natal",
@@ -40,6 +43,7 @@ export const demoPromotions: Promotion[] = [
     detail: "Serviços festivos selecionados",
     icon: "star",
     popular: true,
+    kind: null,
   },
   {
     id: "cliente-de-volta",
@@ -50,6 +54,7 @@ export const demoPromotions: Promotion[] = [
     detail: "Aplicável após uma reserva concluída",
     icon: "star",
     popular: false,
+    kind: null,
   },
   {
     id: "traz-uma-amiga",
@@ -60,6 +65,7 @@ export const demoPromotions: Promotion[] = [
     detail: "Quando a amiga marca a primeira visita",
     icon: "users",
     popular: false,
+    kind: null,
   },
   {
     id: "combina-e-poupa",
@@ -70,6 +76,7 @@ export const demoPromotions: Promotion[] = [
     detail: "Serviços escolhidos pelo estabelecimento",
     icon: "tag",
     popular: false,
+    kind: null,
   },
   {
     id: "horario-tranquilo",
@@ -80,5 +87,6 @@ export const demoPromotions: Promotion[] = [
     detail: "Horários definidos pelo estabelecimento",
     icon: "clock",
     popular: false,
+    kind: "horario-tranquilo",
   },
 ];

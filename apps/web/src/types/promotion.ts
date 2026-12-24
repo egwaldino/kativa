@@ -15,21 +15,10 @@ export type Promotion = {
   detail: string;
   icon: PromotionIcon;
   popular: boolean;
+  kind: PromotionKind | null; // null = ainda não disponível ("Em breve")
 };
 
 export type PromotionCategoryFilter = PromotionCategory | "Todas";
-
-export type PromotionsScreenProps = {
-  promotions: Promotion[];
-  categories: PromotionCategoryFilter[];
-  selectedCategory: PromotionCategoryFilter;
-  activeIds: string[];
-  availableCount: number;
-  activeCount: number;
-  categoryCount: number;
-  onSelectCategory: (category: PromotionCategoryFilter) => void;
-  onTogglePromotion: (id: string) => void;
-};
 
 // ---- Promoções publicadas pelo estabelecimento ----
 
@@ -73,4 +62,105 @@ export type PriceResult = {
   discountAmount: number;
   total: number;
   promotion: { id: string; title: string; discountPercent: number } | null;
+};
+
+// ---- Formulário e lista do dashboard ----
+
+export type PromotionFormValues = {
+  discountPercent: string;
+  allServices: boolean;
+  serviceIds: string[];
+  startDate: string;
+  endDate: string;
+  weekdays: PromotionWeekday[];
+  startTime: string;
+  endTime: string;
+  message: string;
+};
+
+export type PromotionFormField = keyof PromotionFormValues;
+
+export type PromotionFormErrors = Partial<Record<PromotionFormField, string>>;
+
+export type PromotionServiceOption = {
+  id: string;
+  name: string;
+  price: number;
+};
+
+export type PromotionItemStatus = PromotionStatus | "em-breve";
+
+export type PromotionListItem = {
+  template: Promotion;
+  published: PublishedPromotion | null;
+  status: PromotionItemStatus;
+};
+
+export type PromotionEditorState = {
+  template: Promotion;
+  kind: PromotionKind;
+  isEditing: boolean;
+  isPaused: boolean; // a promoção em edição está pausada e vai continuar pausada ao guardar
+  values: PromotionFormValues;
+  errors: PromotionFormErrors;
+  attempted: boolean;
+  formError: string | null;
+};
+
+export type PromotionsSummary = {
+  available: number;
+  active: number;
+  comingSoon: number;
+};
+
+export type PromotionChangeField = <K extends PromotionFormField>(field: K, value: PromotionFormValues[K]) => void;
+
+export type PromotionsScreenProps = {
+  items: PromotionListItem[];
+  categories: PromotionCategoryFilter[];
+  selectedCategory: PromotionCategoryFilter;
+  isLoaded: boolean;
+  services: PromotionServiceOption[];
+  summary: PromotionsSummary;
+  editor: PromotionEditorState | null;
+  listError: string | null; // falha ao pausar, retomar ou desativar
+  onSelectCategory: (category: PromotionCategoryFilter) => void;
+  onOpenEditor: (templateId: string) => void;
+  onCloseEditor: () => void;
+  onChangeField: PromotionChangeField;
+  onSubmit: () => void;
+  onDeactivate: (templateId: string) => void;
+  onReactivate: (templateId: string) => void;
+};
+
+export type PromotionCardProps = {
+  item: PromotionListItem;
+  services: PromotionServiceOption[];
+  disabled: boolean;
+  onActivate: (templateId: string) => void; // abre o formulário
+  onDeactivate: (templateId: string) => void;
+  onReactivate: (templateId: string) => void;
+};
+
+export type PromotionFormFieldsProps = {
+  kind: PromotionKind;
+  values: PromotionFormValues;
+  errors: PromotionFormErrors;
+  services: PromotionServiceOption[];
+  onChangeField: PromotionChangeField;
+};
+
+export type PromotionPreviewProps = {
+  kind: PromotionKind;
+  title: string;
+  values: PromotionFormValues;
+  services: PromotionServiceOption[];
+};
+
+export type PromotionFormModalProps = {
+  editor: PromotionEditorState;
+  services: PromotionServiceOption[];
+  onCloseEditor: () => void;
+  onChangeField: PromotionChangeField;
+  onSubmit: () => void;
 };

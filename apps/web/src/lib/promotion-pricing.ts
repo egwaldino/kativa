@@ -53,14 +53,18 @@ export function isPromotionApplicable(promotion: PublishedPromotion, context: Pr
   }
 }
 
+// Valor do desconto em kwanzas inteiros, nunca negativo nem acima do preço.
+export function calculateDiscount(price: number, percent: number): number {
+  return Math.max(0, Math.min(price, Math.round((price * percent) / 100)));
+}
+
 // Aplica só a promoção que dá maior desconto; nunca soma descontos.
 export function calculatePrice(context: PriceContext, promotions: PublishedPromotion[]): PriceResult {
   let best: { promotion: PublishedPromotion; amount: number } | null = null;
 
   for (const promotion of promotions) {
     if (!isPromotionApplicable(promotion, context)) continue;
-    const rawAmount = Math.round((context.price * promotion.config.discountPercent) / 100);
-    const amount = Math.max(0, Math.min(context.price, rawAmount));
+    const amount = calculateDiscount(context.price, promotion.config.discountPercent);
     if (amount === 0) continue;
     if (!best || amount > best.amount) best = { promotion, amount };
   }
