@@ -4,9 +4,9 @@ import FullCalendar from "@fullcalendar/react";
 import { FiChevronLeft, FiChevronRight, FiLock } from "react-icons/fi";
 import type { AgendaScreenProps } from "@/types/agenda";
 import { AgendaCalendarView } from "./agendaCalendarView";
-import { ReservationModal } from "../reservation-modal";
+import { ReservationModal } from "../reservationModal";
 import { BlockScheduleContainer } from "./blockScheduleContainer";
-import { DashboardSidebar } from "../dashboard-sidebar";
+import { DashboardSidebar } from "../dashboardSidebar";
 
 export function AgendaScreen({
   calendarController,

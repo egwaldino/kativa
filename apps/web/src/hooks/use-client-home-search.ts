@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { ClientBookingService } from "@/types/clientBooking";
+import type { ClientBookingService } from "@/types/client-booking";
 
 export function useClientHomeSearch(services: ClientBookingService[]) {
   const [searchOpen, setSearchOpen] = useState(false);

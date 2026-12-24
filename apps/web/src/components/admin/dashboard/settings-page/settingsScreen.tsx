@@ -12,7 +12,7 @@ import {
   FiUpload,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
-import { DashboardSidebar } from "../dashboard-sidebar";
+import { DashboardSidebar } from "../dashboardSidebar";
 
 function SettingsCard({
   icon: Icon,

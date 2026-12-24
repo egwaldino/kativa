@@ -15,9 +15,9 @@ import {
   FiSmile,
 } from "react-icons/fi";
 import type { IconType } from "react-icons";
-import { LogoutModal } from "./logout-modal";
-import { HelpSupportModal } from "./help-support-modal";
-import { NotificationsModal } from "./notifications-modal";
+import { LogoutModal } from "./logoutModal";
+import { HelpSupportModal } from "./helpSupportModal";
+import { NotificationsModal } from "./notificationsModal";
 
 type DashboardSection =
   | "agenda"

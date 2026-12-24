@@ -1,5 +1,5 @@
 "use client";
-import { DashboardSidebar } from "../dashboard-sidebar";
+import { DashboardSidebar } from "../dashboardSidebar";
 import { FiCheck, FiCopy, FiSearch } from "react-icons/fi";
 import type { ClientsScreenProps } from "@/types/client";
 

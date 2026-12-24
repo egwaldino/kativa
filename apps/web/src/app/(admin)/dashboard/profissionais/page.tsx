@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { FiUsers } from "react-icons/fi";
-import { ComingSoonScreen } from "@/components/admin/dashboard/coming-soon-screen";
+import { ComingSoonScreen } from "@/components/admin/dashboard/comingSoonScreen";
 
 export const metadata: Metadata = {
   title: "Profissionais - Tukwenda",

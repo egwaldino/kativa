@@ -10,9 +10,9 @@ import {
   FiCopy,
   FiSmartphone,
 } from "react-icons/fi";
-import { clientBookingServices } from "@/lib/mock-data/clientBooking";
-import { useClientHomeSearch } from "@/hooks/useClientHomeSearch";
-import type { ClientBookingService } from "@/types/clientBooking";
+import { clientBookingServices } from "@/lib/mock-data/client-booking";
+import { useClientHomeSearch } from "@/hooks/use-client-home-search";
+import type { ClientBookingService } from "@/types/client-booking";
 import { ClientHome, ClientHomeNavbar } from "../home/clientHome";
 
 type Screen = "home" | "datetime" | "details" | "confirmed";

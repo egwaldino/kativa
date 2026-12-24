@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { BookingFlow } from "@/components/client/booking/booking-flow";
+import { BookingFlow } from "@/components/client/booking/bookingFlow";
 
 export const metadata: Metadata = {
   title: "Reservas - Tukwenda",

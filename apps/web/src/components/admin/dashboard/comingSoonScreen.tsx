@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { DashboardSidebar } from "./dashboard-sidebar";
+import { DashboardSidebar } from "./dashboardSidebar";
 
 export function ComingSoonScreen({
   section,

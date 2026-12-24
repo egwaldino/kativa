@@ -1,7 +1,7 @@
 "use client";
 
-import { useBlockScheduleForm } from "@/hooks/useBlockScheduleForm";
-import { BlockScheduleModal } from "./BlockScheduleModal";
+import { useBlockScheduleForm } from "@/hooks/use-block-schedule-form";
+import { BlockScheduleModal } from "./blockScheduleModal";
 
 export function BlockScheduleContainer({
   open,

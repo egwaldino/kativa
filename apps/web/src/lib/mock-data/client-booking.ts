@@ -1,4 +1,4 @@
-import type { ClientBookingService } from "@/types/clientBooking";
+import type { ClientBookingService } from "@/types/client-booking";
 
 export const clientBookingServices: ClientBookingService[] = [
   {

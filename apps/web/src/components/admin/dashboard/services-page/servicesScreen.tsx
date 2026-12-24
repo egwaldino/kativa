@@ -2,7 +2,7 @@
 
 import { createPortal } from "react-dom";
 import { FiClock, FiEdit2, FiPlus, FiX } from "react-icons/fi";
-import { DashboardSidebar } from "../dashboard-sidebar";
+import { DashboardSidebar } from "../dashboardSidebar";
 import type { Service, ServicesScreenProps } from "@/types/service";
 
 function ServiceEditorModal({

@@ -14,7 +14,7 @@ import {
 import type {
   ClientHomeNavbarProps,
   ClientHomeProps,
-} from "@/types/clientBooking";
+} from "@/types/client-booking";
 
 export function ClientHome({ services, onBook }: ClientHomeProps) {
   return (

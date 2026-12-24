@@ -7,9 +7,9 @@ import {
   FiTrash2,
   FiUpload,
 } from "react-icons/fi";
-import { BookingFlow } from "@/components/client/booking/booking-flow";
+import { BookingFlow } from "@/components/client/booking/bookingFlow";
 import type { BookingPageScreenProps } from "@/types/booking-page";
-import { DashboardSidebar } from "../dashboard-sidebar";
+import { DashboardSidebar } from "../dashboardSidebar";
 
 function FormLabel({ children }: { children: React.ReactNode }) {
   return (

@@ -1,7 +1,7 @@
 import type { FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { FiCalendar, FiClock, FiX } from "react-icons/fi";
-import { useNativePicker } from "@/hooks/useNativePicker";
+import { useNativePicker } from "@/hooks/use-native-picker";
 
 const fieldClassName = "block appearance-none box-border h-12 w-full min-w-0 max-w-full rounded-lg border border-white/10 bg-black/40 px-3 text-base text-white [min-inline-size:0] [color-scheme:dark] outline-none transition focus:border-white/40";
 
