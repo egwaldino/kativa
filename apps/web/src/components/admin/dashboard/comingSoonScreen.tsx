@@ -9,7 +9,7 @@ export function ComingSoonScreen({
   description,
   detail,
 }: {
-  section: "promocoes" | "profissionais";
+  section: "profissionais";
   icon: IconType;
   eyebrow: string;
   title: string;
