@@ -7,7 +7,8 @@ type HelpSupportModalProps = {
   onClose: () => void;
 };
 
-const actionClassName = "flex min-h-12 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 px-3 text-sm font-medium text-neutral-200 transition hover:bg-white/10 sm:px-4";
+const actionClassName =
+  "flex min-h-12 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-full border border-white/15 px-3 text-sm font-medium text-neutral-200 transition hover:bg-white/10 sm:px-4";
 
 export function HelpSupportModal({ open, onClose }: HelpSupportModalProps) {
   const [message, setMessage] = useState("");
@@ -44,11 +45,15 @@ export function HelpSupportModal({ open, onClose }: HelpSupportModalProps) {
         </button>
 
         <div className="mb-6 text-lg font-bold tracking-[0.2em] text-white">
-          KATIVA
+          TUKWENDA
         </div>
 
-        <h2 id="help-support-title" className="text-lg font-semibold">Precisa de ajuda?</h2>
-        <p className="mt-1 text-sm text-neutral-400">Fale com a equipa KATIVA.</p>
+        <h2 id="help-support-title" className="text-lg font-semibold">
+          Precisa de ajuda?
+        </h2>
+        <p className="mt-1 text-sm text-neutral-400">
+          Fale com a equipa TUKWENDA.
+        </p>
 
         <div className="mt-6 space-y-2.5">
           <button
@@ -58,18 +63,26 @@ export function HelpSupportModal({ open, onClose }: HelpSupportModalProps) {
             <FiMessageCircle aria-hidden="true" className="size-4" />
             Converse connosco
           </button>
-          <button type="button" onClick={showUnavailableMessage} className={actionClassName}>
+          <button
+            type="button"
+            onClick={showUnavailableMessage}
+            className={actionClassName}>
             <FiPhone aria-hidden="true" className="size-4" />
             Ligar para o suporte
           </button>
-          <button type="button" onClick={showUnavailableMessage} className={actionClassName}>
+          <button
+            type="button"
+            onClick={showUnavailableMessage}
+            className={actionClassName}>
             <FiCalendar aria-hidden="true" className="size-4" />
             Agendar com um especialista
           </button>
         </div>
 
         {message ? (
-          <p role="status" className="mt-4 text-xs text-neutral-400">{message}</p>
+          <p role="status" className="mt-4 text-xs text-neutral-400">
+            {message}
+          </p>
         ) : null}
       </section>
     </div>,

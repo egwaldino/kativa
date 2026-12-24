@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ServicesContainer } from "@/components/admin/dashboard/services-page/servicesContainer";
 
 export const metadata: Metadata = {
-  title: "Serviços - Kativa",
+  title: "Serviços - Tukwenda",
   description: "Catálogo, preços e duração dos serviços do estabelecimento.",
 };
 

@@ -1,10 +1,10 @@
 {
-  "name": "@kativa/api",
+  "name": "@tukwenda/api",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "dependencies": {
-    "@kativa/shared": "workspace:*",
+    "@tukwenda/shared": "workspace:*",
     "@prisma/adapter-pg": "^7.0.0",
     "@prisma/client": "^7.0.0",
     "dotenv": "^17.0.0",

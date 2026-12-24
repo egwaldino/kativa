@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SuperAdminPromotionsScreen } from "@/components/super-admin/dashboard/superAdminPromotionsScreen";
 
 export const metadata: Metadata = {
-  title: "Promoções | KATIVA Super Admin",
-  description: "Campanhas pré-criadas para os estabelecimentos KATIVA.",
+  title: "Promoções | TUKWENDA",
+  description: "Campanhas pré-criadas para os estabelecimentos TUKWENDA.",
 };
 
 export default function SuperAdminPromotionsPage() {

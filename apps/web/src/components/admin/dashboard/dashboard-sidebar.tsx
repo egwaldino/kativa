@@ -19,7 +19,14 @@ import { LogoutModal } from "./logout-modal";
 import { HelpSupportModal } from "./help-support-modal";
 import { NotificationsModal } from "./notifications-modal";
 
-type DashboardSection = "agenda" | "clientes" | "servicos" | "pagina-reservas" | "definicoes" | "promocoes" | "profissionais";
+type DashboardSection =
+  | "agenda"
+  | "clientes"
+  | "servicos"
+  | "pagina-reservas"
+  | "definicoes"
+  | "promocoes"
+  | "profissionais";
 type NavigationItem = {
   label: string;
   href?: string;
@@ -30,16 +37,52 @@ type NavigationItem = {
 export function DashboardSidebar({ section }: { section: DashboardSection }) {
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [isHelpSupportModalOpen, setIsHelpSupportModalOpen] = useState(false);
-  const [isNotificationsModalOpen, setIsNotificationsModalOpen] = useState(false);
+  const [isNotificationsModalOpen, setIsNotificationsModalOpen] =
+    useState(false);
 
   const navigation: NavigationItem[] = [
-    { label: "Agenda", href: "/dashboard", icon: FiCalendar, active: section === "agenda" },
-    { label: "Clientes", href: "/dashboard/clientes", icon: FiSmile, active: section === "clientes" },
-    { label: "Serviços", href: "/dashboard/servicos", icon: FiGrid, active: section === "servicos" },
-    { label: "Promoções", href: "/dashboard/promocoes", icon: FiGift, active: section === "promocoes" },
-    { label: "Profissionais", href: "/dashboard/profissionais", icon: FiUsers, active: section === "profissionais" },
-    { label: "Página de reservas", href: "/dashboard/pagina-de-reservas", icon: FiLayout, active: section === "pagina-reservas" },
-    { label: "Definições", href: "/dashboard/definicoes", icon: FiSettings, active: section === "definicoes" },
+    {
+      label: "Agenda",
+      href: "/dashboard",
+      icon: FiCalendar,
+      active: section === "agenda",
+    },
+    {
+      label: "Clientes",
+      href: "/dashboard/clientes",
+      icon: FiSmile,
+      active: section === "clientes",
+    },
+    {
+      label: "Serviços",
+      href: "/dashboard/servicos",
+      icon: FiGrid,
+      active: section === "servicos",
+    },
+    {
+      label: "Promoções",
+      href: "/dashboard/promocoes",
+      icon: FiGift,
+      active: section === "promocoes",
+    },
+    {
+      label: "Profissionais",
+      href: "/dashboard/profissionais",
+      icon: FiUsers,
+      active: section === "profissionais",
+    },
+    {
+      label: "Página de reservas",
+      href: "/dashboard/pagina-de-reservas",
+      icon: FiLayout,
+      active: section === "pagina-reservas",
+    },
+    {
+      label: "Definições",
+      href: "/dashboard/definicoes",
+      icon: FiSettings,
+      active: section === "definicoes",
+    },
   ];
 
   return (
@@ -50,17 +93,24 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             CN
           </div>
           <div className="hidden min-w-0 xl:block">
-            <p className="truncate text-sm font-semibold text-white">Castellino Nails</p>
+            <p className="truncate text-sm font-semibold text-white">
+              Castellino Nails
+            </p>
             <p className="text-xs text-neutral-400">Luanda, Angola</p>
           </div>
         </div>
-        <nav aria-label="Navegação do estabelecimento" className="w-full space-y-1 overflow-hidden xl:space-y-1.5">
+        <nav
+          aria-label="Navegação do estabelecimento"
+          className="w-full space-y-1 overflow-hidden xl:space-y-1.5">
           {navigation.map((item) => {
             const Icon = item.icon;
             const className = `flex h-9 items-center justify-center gap-2 rounded-xl px-0 text-sm font-medium xl:justify-start xl:gap-3 xl:px-4 ${item.active ? "bg-white text-black" : "text-neutral-300"}`;
             const content = (
               <>
-                <Icon aria-hidden="true" className="size-[18px] shrink-0 xl:size-5" />
+                <Icon
+                  aria-hidden="true"
+                  className="size-[18px] shrink-0 xl:size-5"
+                />
                 <span className="hidden xl:inline">{item.label}</span>
               </>
             );
@@ -72,8 +122,7 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
                 aria-current={item.active ? "page" : undefined}
                 aria-label={item.label}
                 title={item.label}
-                className={`${className} transition hover:bg-white/10 hover:text-white ${item.active ? "hover:!bg-white hover:!text-black" : ""}`}
-              >
+                className={`${className} transition hover:bg-white/10 hover:text-white ${item.active ? "hover:!bg-white hover:!text-black" : ""}`}>
                 {content}
               </Link>
             ) : (
@@ -81,8 +130,7 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
                 key={item.label}
                 aria-label={item.label}
                 title={item.label}
-                className={className}
-              >
+                className={className}>
                 {content}
               </div>
             );
@@ -94,8 +142,7 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             onClick={() => setIsNotificationsModalOpen(true)}
             aria-label="Notificações"
             title="Notificações"
-            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3"
-          >
+            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3">
             <FiBell aria-hidden="true" className="size-5 shrink-0" />
             <span className="hidden xl:inline">Notificações</span>
           </button>
@@ -104,8 +151,7 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             onClick={() => setIsHelpSupportModalOpen(true)}
             aria-label="Ajuda e suporte"
             title="Ajuda e suporte"
-            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3"
-          >
+            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3">
             <FiHelpCircle aria-hidden="true" className="size-5 shrink-0" />
             <span className="hidden xl:inline">Ajuda e suporte</span>
           </button>
@@ -114,13 +160,12 @@ export function DashboardSidebar({ section }: { section: DashboardSection }) {
             onClick={() => setIsLogoutModalOpen(true)}
             aria-label="Sair da conta"
             title="Sair da conta"
-            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3"
-          >
+            className="flex min-h-9 w-full touch-manipulation cursor-pointer items-center justify-center gap-2 rounded-lg px-0 text-sm text-neutral-300 transition hover:bg-white/10 hover:text-white sm:min-h-10 xl:justify-start xl:gap-3 xl:px-3">
             <FiLogOut aria-hidden="true" className="size-5 shrink-0" />
             <span className="hidden xl:inline">Sair da conta</span>
           </button>
           <div className="hidden border-t border-white/10 px-3 pt-5 text-lg font-bold tracking-[0.18em] text-white xl:block">
-            KATIVA
+            TUKWENDA
           </div>
         </div>
       </aside>

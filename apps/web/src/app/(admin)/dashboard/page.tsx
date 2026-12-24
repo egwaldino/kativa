@@ -3,8 +3,9 @@ import { AgendaContainer } from "@/components/admin/dashboard/agenda-page/agenda
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Kativa - Painel Administrativo",
-  description: "Visão geral de todos os estabelecimentos da plataforma Kativa.",
+  title: "Tukwenda - Painel Administrativo",
+  description:
+    "Visão geral de todos os estabelecimentos da plataforma Tukwenda.",
 };
 
 export default function AdminDashboardPage() {

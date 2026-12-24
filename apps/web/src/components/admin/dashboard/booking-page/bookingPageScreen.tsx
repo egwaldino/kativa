@@ -3,7 +3,6 @@
 import {
   FiCamera,
   FiChevronDown,
-  FiExternalLink,
   FiInstagram,
   FiTrash2,
   FiUpload,
@@ -60,39 +59,57 @@ function PhonePreview() {
   return (
     <section
       aria-label="Pré-visualização da página pública"
-      className="relative mx-auto flex h-[82dvh] min-h-[560px] max-h-[760px] w-full max-w-85 flex-col items-center px-1.5 xl:h-full xl:min-h-0 xl:max-h-full xl:max-w-87.5">
-      <p className="mb-3 shrink-0 text-center text-xs text-neutral-500">
+      className="relative mx-auto flex h-full min-h-0 w-full max-w-85 flex-col items-center px-1.5 xl:max-w-87.5">
+      <p className="mt-5 mb-3 shrink-0 text-center text-xs text-neutral-500">
         Pré-visualização da página pública
       </p>
-      <div className="relative flex min-h-0 max-h-full w-auto max-w-full flex-1 scale-x-[1.06] aspect-440/956 flex-col rounded-[3rem] border-[3px] border-[#55575c] bg-gradient-to-br from-[#4a4c52] via-[#242529] to-[#666970] p-[5px] shadow-[0_24px_55px_-25px_#000]">
-        <span aria-hidden="true" className="absolute -left-1.25 top-24 h-9 w-1 rounded-l bg-[#73757a] shadow-[inset_-1px_0_1px_#242529]" />
-        <span aria-hidden="true" className="absolute -left-1.25 top-36 h-14 w-1 rounded-l bg-[#73757a] shadow-[inset_-1px_0_1px_#242529]" />
-        <span aria-hidden="true" className="absolute -right-1.25 top-32 h-16 w-1 rounded-r bg-[#73757a] shadow-[inset_1px_0_1px_#242529]" />
+      <div className="relative flex min-h-0 max-h-full w-auto max-w-full flex-1 aspect-440/956 flex-col rounded-[3rem] border-[3px] border-[#55575c] bg-gradient-to-br from-[#4a4c52] via-[#242529] to-[#666970] p-[5px] shadow-[0_24px_55px_-25px_#000]">
+        <span
+          aria-hidden="true"
+          className="absolute -left-1.25 top-24 h-9 w-1 rounded-l bg-[#73757a] shadow-[inset_-1px_0_1px_#242529]"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -left-1.25 top-36 h-14 w-1 rounded-l bg-[#73757a] shadow-[inset_-1px_0_1px_#242529]"
+        />
+        <span
+          aria-hidden="true"
+          className="absolute -right-1.25 top-32 h-16 w-1 rounded-r bg-[#73757a] shadow-[inset_1px_0_1px_#242529]"
+        />
         <div className="flex min-h-0 max-h-full w-auto max-w-full flex-1 aspect-440/956 flex-col self-center overflow-hidden rounded-[2.55rem] border border-black bg-black">
           <div className="relative flex h-9 shrink-0 items-center justify-between px-6 text-[10px] font-semibold text-white">
             <span>9:41</span>
-            <span aria-hidden="true" className="absolute left-1/2 top-1/2 h-[17px] w-[76px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black ring-1 ring-white/5" />
-            <span aria-hidden="true" className="flex items-center gap-1 text-[8px]">
-              <span className="inline-flex h-2.5 items-end gap-px"><i className="h-1 w-0.5 rounded-sm bg-white" /><i className="h-1.5 w-0.5 rounded-sm bg-white" /><i className="h-2 w-0.5 rounded-sm bg-white" /></span>
+            <span
+              aria-hidden="true"
+              className="absolute left-1/2 top-1/2 h-[17px] w-[76px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-black ring-1 ring-white/5"
+            />
+            <span
+              aria-hidden="true"
+              className="flex items-center gap-1 text-[8px]">
+              <span className="inline-flex h-2.5 items-end gap-px">
+                <i className="h-1 w-0.5 rounded-sm bg-white" />
+                <i className="h-1.5 w-0.5 rounded-sm bg-white" />
+                <i className="h-2 w-0.5 rounded-sm bg-white" />
+              </span>
               <span className="text-[9px]">◔</span>
-              <span className="h-2.5 w-4 rounded-[3px] border border-white/80 p-px"><span className="block h-full w-[78%] rounded-[1px] bg-white" /></span>
+              <span className="h-2.5 w-4 rounded-[3px] border border-white/80 p-px">
+                <span className="block h-full w-[78%] rounded-[1px] bg-white" />
+              </span>
             </span>
           </div>
-          <div className="flex h-8 shrink-0 items-center px-3">
-            <a
-              href="/castellino"
-              target="_blank"
-              rel="noreferrer"
-              className="flex h-6 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-neutral-100 px-3 text-[9px] font-medium text-neutral-800 transition-colors hover:bg-white"
-            >
-              Ver página de reservas
-              <FiExternalLink aria-hidden="true" className="size-3 shrink-0" />
-            </a>
+          <div className="flex h-7 shrink-0 items-center px-3 text-[9px] text-neutral-500">
+            <div className="flex h-5 min-w-0 flex-1 items-center gap-1.5 rounded-full bg-neutral-100 px-2">
+              <span className="size-1.5 rounded-full bg-emerald-500" />
+              <span className="truncate">castellino.tukwenda.ao</span>
+            </div>
           </div>
-          <div className="@container min-h-0 flex-1 overflow-hidden bg-black">
+          <div className="booking-preview-scrollbar @container min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain bg-black">
             <BookingFlow tenant="castellino" embedded />
           </div>
-          <div aria-hidden="true" className="absolute bottom-2 left-1/2 z-10 h-1 w-24 -translate-x-1/2 rounded-full bg-white/80" />
+          <div
+            aria-hidden="true"
+            className="absolute bottom-2 left-1/2 z-10 h-1 w-24 -translate-x-1/2 rounded-full bg-white/80"
+          />
         </div>
       </div>
     </section>
@@ -104,9 +121,9 @@ export function BookingPageScreen({
   onWorkDayTimeChange,
 }: BookingPageScreenProps) {
   return (
-    <div className="flex h-dvh min-h-0 overflow-x-hidden overflow-y-auto bg-black text-white xl:overflow-hidden">
+    <div className="flex h-dvh min-h-0 overflow-hidden bg-black text-white">
       <DashboardSidebar section="pagina-reservas" />
-      <main className="flex min-h-dvh min-w-0 flex-1 flex-col overflow-visible px-3 py-4 sm:px-6 sm:py-5 lg:px-7 lg:py-7 xl:h-dvh xl:min-h-0 xl:overflow-hidden">
+      <main className="flex h-dvh min-h-0 min-w-0 flex-1 flex-col overflow-hidden px-3 py-4 sm:px-6 sm:py-5 lg:px-7 lg:py-7">
         <header className="mb-5 flex shrink-0 items-start justify-between gap-4 sm:mb-6">
           <div className="min-w-0">
             <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
@@ -123,8 +140,8 @@ export function BookingPageScreen({
           </button>
         </header>
 
-        <div className="grid min-w-0 flex-1 grid-cols-1 gap-4 overflow-visible xl:min-h-0 xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] xl:grid-rows-1 xl:gap-10 xl:overflow-hidden">
-          <div className="booking-scrollbar min-w-0 space-y-8 overflow-visible pb-4 pr-1 xl:min-h-0 xl:overflow-y-auto xl:overscroll-contain">
+        <div className="grid min-h-0 min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1.1fr)_minmax(0,0.9fr)] gap-4 overflow-hidden xl:grid-cols-[minmax(0,1.15fr)_minmax(300px,0.85fr)] xl:grid-rows-1 xl:gap-10">
+          <div className="booking-scrollbar min-h-0 min-w-0 space-y-8 overflow-y-auto overscroll-contain pb-4 pr-1">
             <section
               aria-labelledby="booking-page-details-heading"
               className="space-y-4">
@@ -178,7 +195,7 @@ export function BookingPageScreen({
                     className="min-w-0 flex-1 bg-transparent px-3 text-base text-neutral-100 outline-none sm:text-sm"
                   />
                   <span className="flex shrink-0 items-center border-l border-white/10 px-2 text-[10px] text-neutral-500 sm:px-3 sm:text-xs">
-                    .kativa.com
+                    .tukwenda.com
                   </span>
                 </div>
               </label>

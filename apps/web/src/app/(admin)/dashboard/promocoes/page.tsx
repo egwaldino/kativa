@@ -3,7 +3,7 @@ import { FiTag } from "react-icons/fi";
 import { ComingSoonScreen } from "@/components/admin/dashboard/coming-soon-screen";
 
 export const metadata: Metadata = {
-  title: "Promoções e ofertas - Kativa",
+  title: "Promoções e ofertas - Tukwenda",
   description: "Em breve: campanhas e ofertas para o teu estabelecimento.",
 };
 

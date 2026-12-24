@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { BookingFlow } from "@/components/client/booking/booking-flow";
 
 export const metadata: Metadata = {
-  title: "Reservas - Kativa",
+  title: "Reservas - Tukwenda",
   description: "Marca um serviço no teu estabelecimento favorito.",
 };
 
@@ -19,7 +19,11 @@ export default function PublicEstablishmentPage({
   );
 }
 
-async function TenantBooking({ params }: { params: Promise<{ tenant: string }> }) {
+async function TenantBooking({
+  params,
+}: {
+  params: Promise<{ tenant: string }>;
+}) {
   const { tenant } = await params;
   return <BookingFlow tenant={tenant} />;
 }

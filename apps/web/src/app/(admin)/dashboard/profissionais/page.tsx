@@ -3,7 +3,7 @@ import { FiUsers } from "react-icons/fi";
 import { ComingSoonScreen } from "@/components/admin/dashboard/coming-soon-screen";
 
 export const metadata: Metadata = {
-  title: "Profissionais - Kativa",
+  title: "Profissionais - Tukwenda",
   description: "Em breve: gestão de profissionais e disponibilidades.",
 };
 

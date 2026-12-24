@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SuperAdminEstablishmentsScreen } from "@/components/super-admin/dashboard/superAdminEstablishmentsScreen";
 
 export const metadata: Metadata = {
-  title: "Estabelecimentos | KATIVA Super Admin",
-  description: "Visão dos estabelecimentos registados na KATIVA.",
+  title: "Estabelecimentos | TUKWENDA Super Admin",
+  description: "Visão dos estabelecimentos registados na TUKWENDA.",
 };
 
 export default function SuperAdminEstablishmentsPage() {
